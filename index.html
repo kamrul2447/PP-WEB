@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pulse Player – Download</title>
+<meta name="theme-color" content="#1a0b3b">
+
+<!-- =====================================================================
+     EDIT HERE (ADMIN PANEL) – change only these lines, nothing else.
+
+     Option 1: APK uploaded next to index.html in GitHub
+               -> use the file name, e.g. "pulseplayer.apk"
+     Option 2: External link (MediaFire, etc.)
+               -> paste the full link, e.g. "https://www.mediafire.com/file/xxxx/pulseplayer.apk"
+     ===================================================================== -->
+<script>
+const ADMIN = {
+  // "Direct download" option: the APK file next to index.html (always lowercase)
+  directLink: "pulseplayer.apk",
+
+  // "Download through MediaFire" option: paste your MediaFire link here
+  mediafireLink: "https://www.mediafire.com/file/3rgiuy14ldsxrec/pulseplayer.apk/file",
+
+  // Texts
+  buttonText: "Download Pulse Player App",
+  directText: "Direct download",
+  mediafireText: "Download through MediaFire",
+
+  // Link opened when someone taps "Trusted by VirusTotal" (leave "" for no link)
+  virusTotalLink: ""
+};
+</script>
+<!-- ===================== END OF ADMIN PANEL ===================== -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1:#12062b; --bg2:#2a0e5c; --violet:#8b3dff; --lilac:#c9a6ff; --glow:#b46bff; --text:#f6f0ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:'Sora',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    color:var(--text);
+    background:radial-gradient(120% 90% at 50% 0%,var(--bg2) 0%,var(--bg1) 60%,#080216 100%);
+    overflow-x:hidden;
+    min-height:100vh;min-height:100dvh;
+  }
+  #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+  .blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.45;z-index:0;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+  .b1{width:46vmax;height:46vmax;background:#7a2cf0;top:-18vmax;left:-14vmax}
+  .b2{width:40vmax;height:40vmax;background:#c04bff;bottom:-16vmax;right:-12vmax;animation-delay:-6s}
+  @keyframes drift{to{transform:translate(6vmax,5vmax) scale(1.15)}}
+
+  main{
+    position:relative;z-index:1;min-height:100vh;min-height:100dvh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));
+    gap:clamp(18px,3.2vh,30px);
+  }
+
+  .logo{position:relative;width:clamp(84px,22vw,120px);aspect-ratio:1;display:grid;place-items:center}
+  .logo::before,.logo::after{
+    content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--glow);
+    animation:pulse 2.6s ease-out infinite;
+  }
+  .logo::after{animation-delay:1.3s}
+  @keyframes pulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+  .logo span{
+    width:68%;height:68%;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(145deg,#a35bff,#5b17c9);
+    box-shadow:0 0 40px rgba(180,107,255,.65),inset 0 2px 6px rgba(255,255,255,.35);
+    animation:beat 1.3s ease-in-out infinite;
+  }
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+  .logo svg{width:44%;height:44%;fill:#fff;margin-left:6%}
+
+  h1{
+    font-weight:800;letter-spacing:-.02em;line-height:1.02;
+    font-size:clamp(2.8rem,11vw,6rem);
+    background:linear-gradient(100deg,#fff 10%,var(--lilac) 45%,#fff 80%);
+    background-size:200% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 6s linear infinite;
+  }
+  @keyframes shine{to{background-position:-200% 0}}
+  .tag{font-size:clamp(1rem,3.6vw,1.3rem);color:#dccbff;font-weight:400;max-width:30ch;line-height:1.5}
+
+  .actions{display:flex;flex-direction:column;gap:14px;width:min(100%,360px);margin-top:6px}
+  .btn{
+    position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;
+    padding:17px 24px;border-radius:999px;text-decoration:none;font:600 1.02rem 'Sora',system-ui,sans-serif;
+    color:#fff;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;
+  }
+  .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .btn.primary{
+    background:linear-gradient(120deg,#9a46ff,#6a1fe0 55%,#b45bff);background-size:200% 100%;
+    box-shadow:0 10px 30px -6px rgba(140,60,255,.8),0 0 0 1px rgba(255,255,255,.15) inset;
+    animation:flow 5s ease-in-out infinite alternate;
+  }
+  @keyframes flow{to{background-position:100% 0}}
+  .btn.ghost{
+    background:rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(201,166,255,.45);
+  }
+  .btn::after{
+    content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+    transform:skewX(-20deg);animation:sweep 3.8s ease-in-out infinite;
+  }
+  .btn.ghost::after{animation-delay:1.9s}
+  @keyframes sweep{0%,55%{left:-70%}100%{left:130%}}
+  .btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 38px -6px rgba(160,80,255,.9)}
+  .btn:active{transform:scale(.96)}
+  .btn:focus-visible,.trust:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+  .btn svg{animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(3px)}}
+
+  .actions{position:relative}
+  button.btn{border:0;cursor:pointer}
+  .menu{
+    position:absolute;left:0;right:0;bottom:calc(100% + 12px);display:flex;flex-direction:column;gap:10px;
+    opacity:0;visibility:hidden;transform:translateY(14px) scale(.96);transform-origin:bottom center;
+    transition:opacity .25s,transform .3s cubic-bezier(.2,.9,.3,1.2),visibility 0s .3s;
+  }
+  .menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.9,.3,1.2)}
+  .opt{
+    display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 20px;border-radius:18px;
+    color:#fff;text-decoration:none;font-weight:600;font-size:.98rem;
+    background:rgba(40,16,86,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(201,166,255,.5);box-shadow:0 10px 30px -8px rgba(100,30,220,.7);
+    transition:transform .2s,background .2s;
+  }
+  .opt svg{width:20px;height:20px;fill:none;stroke:var(--lilac);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .opt:hover{transform:translateY(-2px);background:rgba(110,40,220,.75)}
+  .opt:active{transform:scale(.97)}
+  .opt:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+  .menu.open .opt:nth-child(2){animation:pop .35s .06s both}
+  .menu.open .opt:nth-child(1){animation:pop .35s both}
+  @keyframes pop{from{opacity:0;transform:translateY(10px)}}
+  .btn[aria-expanded="true"] svg{animation:none;transform:rotate(180deg)}
+  .trust{
+    display:inline-flex;align-items:center;gap:9px;margin-top:4px;color:#d9c5ff;font-size:.95rem;font-weight:600;
+    text-decoration:none;padding:8px 14px;border-radius:999px;
+  }
+  .trust svg{width:20px;height:20px;fill:none;stroke:#7dffb0;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+  .safe{font-size:.82rem;color:#b9a2e6;max-width:34ch;line-height:1.5;margin-top:2px}
+
+  .ripple{position:fixed;z-index:2;border-radius:50%;pointer-events:none;border:2px solid var(--lilac);
+    transform:translate(-50%,-50%) scale(0);animation:rip .8s ease-out forwards}
+  @keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="blob b1"></div><div class="blob b2"></div>
+
+<main>
+  <div class="logo" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg></span></div>
+
+  <div>
+    <h1>Pulse Player</h1>
+  </div>
+  <p class="tag">Your ultimate Pulse Player app.</p>
+
+  <div class="actions">
+    <div id="menu" class="menu" role="menu" aria-hidden="true">
+      <a id="optDirect" class="opt" role="menuitem" href="#">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+        <span id="optDirectText">Direct download</span>
+      </a>
+      <a id="optMf" class="opt" role="menuitem" href="#">
+        <svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>
+        <span id="optMfText">Download through MediaFire</span>
+      </a>
+    </div>
+    <button id="btnApp" class="btn primary" type="button" aria-haspopup="true" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+      <span id="btnAppText">Download Pulse Player App</span>
+    </button>
+  </div>
+
+  <a id="trust" class="trust">
+    <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+    Trusted by VirusTotal
+  </a>
+
+  <p class="safe">Safe and secure download. Only get Pulse Player from this official page.</p>
+</main>
+
+<script>
+/* ---- Apply admin settings ---- */
+(function(){
+  function setLink(el, url){
+    el.href = url;
+    if(/^https?:\/\//i.test(url)){ el.target = "_blank"; el.rel = "noopener"; }
+    else { el.setAttribute("download", url.split("/").pop()); }
+  }
+  var btn = document.getElementById("btnApp"), menu = document.getElementById("menu");
+  setLink(document.getElementById("optDirect"), ADMIN.directLink);
+  setLink(document.getElementById("optMf"), ADMIN.mediafireLink);
+  document.getElementById("btnAppText").textContent = ADMIN.buttonText;
+  document.getElementById("optDirectText").textContent = ADMIN.directText;
+  document.getElementById("optMfText").textContent = ADMIN.mediafireText;
+  var t = document.getElementById("trust");
+  if(ADMIN.virusTotalLink){ t.href = ADMIN.virusTotalLink; t.target = "_blank"; t.rel = "noopener"; }
+
+  function toggle(open){
+    menu.classList.toggle("open", open);
+    menu.setAttribute("aria-hidden", !open);
+    btn.setAttribute("aria-expanded", open);
+  }
+  btn.addEventListener("click", function(e){ e.stopPropagation(); toggle(!menu.classList.contains("open")); });
+  menu.addEventListener("click", function(){ setTimeout(function(){ toggle(false); }, 150); });
+  document.addEventListener("click", function(){ toggle(false); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") toggle(false); });
+})();
+
+/* ---- Interactive particle background (reacts to touch / mouse) ---- */
+(function(){
+  var c = document.getElementById("bg"), x = c.getContext("2d");
+  var W, H, dpr, pts = [], ptr = {x:-9999,y:-9999,on:false};
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function size(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+    var n = Math.min(110, Math.round(W*H/14000));
+    pts = [];
+    for(var i=0;i<n;i++) pts.push({
+      x:Math.random()*W, y:Math.random()*H,
+      vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35,
+      r:Math.random()*2+.8
+    });
+  }
+  function move(e){ ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; }
+  function leave(){ ptr.on = false; ptr.x = ptr.y = -9999; }
+  addEventListener("pointermove", move, {passive:true});
+  addEventListener("pointerdown", function(e){
+    move(e);
+    var r = document.createElement("div"); r.className = "ripple";
+    r.style.left = e.clientX+"px"; r.style.top = e.clientY+"px";
+    r.style.width = r.style.height = "160px";
+    document.body.appendChild(r); setTimeout(function(){ r.remove(); }, 850);
+    // burst: push nearby particles outward
+    pts.forEach(function(p){
+      var dx = p.x-e.clientX, dy = p.y-e.clientY, d = Math.hypot(dx,dy)||1;
+      if(d < 220){ p.vx += dx/d*3.2; p.vy += dy/d*3.2; }
+    });
+  }, {passive:true});
+  addEventListener("pointerup", function(e){ if(e.pointerType !== "mouse") leave(); }, {passive:true});
+  addEventListener("pointercancel", leave, {passive:true});
+  addEventListener("resize", size);
+  size();
+
+  function frame(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){
+      var p = pts[i];
+      if(ptr.on){
+        var dx = ptr.x-p.x, dy = ptr.y-p.y, d = Math.hypot(dx,dy);
+        if(d < 170){ p.vx += dx/d*.06; p.vy += dy/d*.06; }   // gently pulled toward finger
+      }
+      p.vx *= .985; p.vy *= .985;
+      p.x += p.vx + (Math.random()-.5)*.05; p.y += p.vy + (Math.random()-.5)*.05;
+      if(p.x<0) p.x=W; if(p.x>W) p.x=0; if(p.y<0) p.y=H; if(p.y>H) p.y=0;
+
+      x.beginPath(); x.arc(p.x,p.y,p.r,0,6.283);
+      x.fillStyle = "rgba(214,180,255,.85)"; x.fill();
+
+      for(var j=i+1;j<pts.length;j++){
+        var q = pts[j], ax = p.x-q.x, ay = p.y-q.y, dd = ax*ax+ay*ay;
+        if(dd < 14400){
+          x.strokeStyle = "rgba(170,100,255,"+(0.28*(1-dd/14400))+")";
+          x.lineWidth = 1; x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(q.x,q.y); x.stroke();
+        }
+      }
+      if(ptr.on){
+        var ex = p.x-ptr.x, ey = p.y-ptr.y, ed = ex*ex+ey*ey;
+        if(ed < 29000){
+          x.strokeStyle = "rgba(255,255,255,"+(0.5*(1-ed/29000))+")";
+          x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(ptr.x,ptr.y); x.stroke();
+        }
+      }
+    }
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
