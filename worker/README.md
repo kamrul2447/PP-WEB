@@ -23,7 +23,7 @@ The Android app uses `X-App-Key` and the existing Permanent Backend v2 paths. Th
    - `ADMIN_PASSWORD` = a unique, strong admin password (secret)
    - `AUTH_SECRET` = at least 32 random characters (secret)
    - `APP_API_KEY` = at least 24 random characters (secret in Worker settings; this same value is compiled into the Android APK at build time)
-6. Deploy, then test `POST /api/health` with `X-App-Key: <APP_API_KEY>`.
+6. Deploy, then test `GET /api/health` with `X-App-Key: <APP_API_KEY>`.
 
 The admin panel must be published at the origin configured in `ADMIN_ORIGIN`. If its Netlify primary domain changes, update this Worker variable as well.
 
