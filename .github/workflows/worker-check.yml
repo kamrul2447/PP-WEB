@@ -1,0 +1,32 @@
+name: Pulse Player Worker checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "worker/**"
+      - ".github/workflows/worker-check.yml"
+  push:
+    branches: [main]
+    paths:
+      - "worker/**"
+      - ".github/workflows/worker-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check Worker JavaScript syntax
+        run: node --check worker/index.js
+      - name: Verify D1 migration contains required tables
+        run: |
+          for table in pp_devices pp_install_events pp_subscription_requests pp_app_settings pp_admin_audit pp_login_attempts; do
+            grep -q "CREATE TABLE IF NOT EXISTS $table" worker/schema.sql
+          done
